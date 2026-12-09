@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global AI Adoption Index (2016–2026) — 10-Year Multi-Domain Monitor</title>
+  <meta
+    name="description"
+    content="Interactive 10-year Global AI Adoption Index tracking 29 live macroeconomic, labor, energy, science, education, information, security, and demographic indicators from 2016 to 2026."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="vendor/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-top">
+        <div class="brand">
+          <span class="brand-kicker">10-Year Empirical Monitor · 2016–2026</span>
+          <h1>Global AI Adoption Index</h1>
+        </div>
+        <div class="masthead-actions">
+          <span class="meta-stamp" id="last-updated-stamp">Loading pipeline data…</span>
+          <a class="btn" id="download-index-csv" href="data/ai_adoption_index.csv" download="ai_adoption_index.csv">
+            Index CSV
+          </a>
+          <a class="btn" id="download-raw-csv" href="data/variables_raw.csv" download="variables_raw.csv">
+            Raw CSV
+          </a>
+          <button class="btn" id="theme-toggle-btn" type="button" aria-label="Toggle color theme">
+            Dark Mode
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-bar" aria-label="Dashboard sections">
+        <div class="nav-tabs" role="tablist">
+          <button class="nav-tab active" id="tab-overview" role="tab" aria-selected="true" data-view="overview">
+            Overview &amp; Index
+          </button>
+          <button class="nav-tab" id="tab-explorer" role="tab" aria-selected="false" data-view="explorer">
+            Domain &amp; Variable Explorer
+          </button>
+          <button class="nav-tab" id="tab-weight-lab" role="tab" aria-selected="false" data-view="weight-lab">
+            Weight Lab
+          </button>
+          <button class="nav-tab" id="tab-pipeline" role="tab" aria-selected="false" data-view="pipeline">
+            Pipeline &amp; Methodology
+          </button>
+        </div>
+        <div class="nav-window-info mono" id="nav-window-summary">29 Indicators · 9 Domains</div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="loading-banner" class="loading-state">
+      Loading 10-year empirical dataset…
+    </div>
+
+    <!-- ===================== VIEW 1: OVERVIEW & INDEX ===================== -->
+    <section id="view-overview" class="view-panel" aria-labelledby="tab-overview">
+      <div class="stack-lg">
+        <!-- Hero Band -->
+        <div class="hero-grid">
+          <aside class="hero-score-panel">
+            <div>
+              <div class="score-eyebrow">Composite AI Adoption Index</div>
+              <div class="score-display">
+                <span class="score-number" id="hero-score">--</span>
+                <span class="score-denom">/ 100</span>
+              </div>
+              <div class="score-period" id="hero-period">Latest observation</div>
+
+              <div class="kpi-strip">
+                <div class="kpi-item">
+                  <span class="kpi-label">Year-over-Year</span>
+                  <span class="kpi-value" id="hero-yoy">--</span>
+                </div>
+                <div class="kpi-item">
+                  <span class="kpi-label">10-Year Change</span>
+                  <span class="kpi-value" id="hero-10y">--</span>
+                </div>
+                <div class="kpi-item">
+                  <span class="kpi-label">Pre-2023 Pace</span>
+                  <span class="kpi-value" id="hero-pre-pace">--</span>
+                </div>
+                <div class="kpi-item">
+                  <span class="kpi-label">Post-2023 Pace</span>
+                  <span class="kpi-value" id="hero-post-pace">--</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-footnote" id="hero-footnote">
+              Weighted composite of 29 live time-series indicators spanning core AI compute &amp; adoption (24%) and 8 real-world impact domains (76%).
+            </div>
+          </aside>
+
+          <div class="hero-chart-panel">
+            <div class="chart-toolbar">
+              <div class="chart-title-group">
+                <h2>10-Year AI Adoption Index Trajectory</h2>
+                <p>Quarterly composite index (0–100) collated across all 9 domains</p>
+              </div>
+              <div class="control-group">
+                <label class="toggle-chip" for="toggle-core-overlay">
+                  <input type="checkbox" id="toggle-core-overlay" checked />
+                  Core AI Driver
+                </label>
+                <label class="toggle-chip" for="toggle-impact-overlay">
+                  <input type="checkbox" id="toggle-impact-overlay" checked />
+                  Real-World Impact
+                </label>
+                <div class="segmented" role="group" aria-label="Time range">
+                  <button class="seg-btn active" id="range-10y" data-range="all">10Y</button>
+                  <button class="seg-btn" id="range-5y" data-range="20">5Y</button>
+                  <button class="seg-btn" id="range-3y" data-range="12">3Y</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-canvas-wrap">
+              <canvas id="hero-index-chart"></canvas>
+            </div>
+
+            <div class="milestone-strip" id="milestone-strip"></div>
+          </div>
+        </div>
+
+        <!-- 9-Domain Scorecard -->
+        <div class="surface-card">
+          <div class="section-header">
+            <div>
+              <h2>Domain Sub-Index Scorecard</h2>
+              <p class="section-subtitle">
+                Each domain aggregates its normalized indicators on a 0–100 scale. Click any row to inspect its underlying real-world time series.
+              </p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="editorial-table" id="domain-scorecard-table">
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>Weight</th>
+                  <th>Latest Score</th>
+                  <th>YoY Δ</th>
+                  <th>10Y Δ</th>
+                  <th>Corr. w/ Core AI (r)</th>
+                  <th>10-Year Trend</th>
+                </tr>
+              </thead>
+              <tbody id="domain-scorecard-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Correlation + Multi-Domain Trajectories -->
+        <div class="two-col-grid">
+          <div class="surface-card">
+            <div class="section-header">
+              <div>
+                <h2>All 8 Impact Domains Over Time</h2>
+                <p class="section-subtitle">
+                  Compare how physical infrastructure, labor, macroeconomics, science, governance, and information ecosystems evolve alongside Core AI adoption.
+                </p>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap tall">
+              <canvas id="domains-multi-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="section-header">
+              <div>
+                <h2>Co-Movement with Core AI Adoption</h2>
+                <p class="section-subtitle">
+                  10-year Pearson correlation (r) between each normalized variable and the Core AI Driver sub-index.
+                </p>
+              </div>
+            </div>
+            <div class="corr-list" id="correlation-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VIEW 2: DOMAIN & VARIABLE EXPLORER ===================== -->
+    <section id="view-explorer" class="view-panel" aria-labelledby="tab-explorer">
+      <div class="stack-lg">
+        <div class="surface-card">
+          <div class="section-header">
+            <div>
+              <h2 id="explorer-chart-title">Variable Comparison Inspector</h2>
+              <p class="section-subtitle" id="explorer-chart-subtitle">
+                Click any variable card below to plot or compare up to 4 indicators on the chart.
+              </p>
+            </div>
+            <div class="control-group">
+              <div class="segmented" role="group" aria-label="Scale mode">
+                <button class="seg-btn active" id="mode-normalized" data-mode="normalized">Normalized (0–100)</button>
+                <button class="seg-btn" id="mode-indexed" data-mode="indexed">Indexed (Start=100)</button>
+                <button class="seg-btn" id="mode-raw" data-mode="raw">Raw Units</button>
+              </div>
+              <button class="btn" id="clear-selection-btn" type="button">Reset Chart</button>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="explorer-chart"></canvas>
+          </div>
+        </div>
+
+        <div>
+          <div class="filter-pills" id="domain-filter-pills" role="group" aria-label="Filter by domain"></div>
+          <div class="variables-grid" id="variables-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VIEW 3: WEIGHT LAB ===================== -->
+    <section id="view-weight-lab" class="view-panel" aria-labelledby="tab-weight-lab">
+      <div class="weight-lab-grid">
+        <div class="surface-card">
+          <div class="section-header">
+            <div>
+              <h2>Custom Index Weighting</h2>
+              <p class="section-subtitle">
+                Adjust domain weights to test how different analytical lenses reshape the 10-year AI Adoption Index. Weights auto-normalize to 100%.
+              </p>
+            </div>
+          </div>
+
+          <div class="preset-buttons" id="preset-buttons"></div>
+          <p class="section-subtitle" id="preset-description" style="margin-bottom: 16px;"></p>
+
+          <div class="slider-list" id="weight-sliders"></div>
+
+          <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn btn-primary" id="export-custom-csv-btn" type="button">
+              Export Custom Index CSV
+            </button>
+            <button class="btn" id="reset-weights-btn" type="button">
+              Reset to Balanced
+            </button>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="section-header">
+            <div>
+              <h2>Simulated Index vs. Balanced Baseline</h2>
+              <p class="section-subtitle">
+                Real-time recalculation across all 44 quarters (2016–2026) using your custom domain weights.
+              </p>
+            </div>
+          </div>
+
+          <div class="sim-summary-grid">
+            <div class="sim-metric">
+              <div class="sim-metric-label">Custom Latest Score</div>
+              <div class="sim-metric-val tabular" id="sim-latest-score">--</div>
+            </div>
+            <div class="sim-metric">
+              <div class="sim-metric-label">Delta vs. Baseline</div>
+              <div class="sim-metric-val tabular" id="sim-delta-baseline">--</div>
+            </div>
+            <div class="sim-metric">
+              <div class="sim-metric-label">Post-2023 Pace</div>
+              <div class="sim-metric-val tabular" id="sim-post-pace">--</div>
+            </div>
+          </div>
+
+          <div class="chart-canvas-wrap tall">
+            <canvas id="weight-lab-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VIEW 4: PIPELINE & METHODOLOGY ===================== -->
+    <section id="view-pipeline" class="view-panel" aria-labelledby="tab-pipeline">
+      <div class="stack-lg">
+        <div class="surface-card">
+          <div class="section-header">
+            <div>
+              <h2>Automated Data Pipeline Architecture</h2>
+              <p class="section-subtitle">
+                Zero-dependency Python ETL pipeline pulling live public institutional APIs, running weekly via GitHub Actions and publishing static JSON/CSV artifacts to GitHub Pages.
+              </p>
+            </div>
+          </div>
+
+          <div class="pipeline-flow">
+            <div class="flow-step">
+              <div class="flow-num">01 · EXTRACT</div>
+              <h3>9 Authoritative Sources</h3>
+              <p>Pulls live 10-year time series from FRED (BLS/BEA/Fed/Census/Indeed), Epoch AI, Our World in Data (IEA/Stanford HAI), OpenAlex, ClinicalTrials.gov, Wikimedia, Federal Register, CISA KEV, and World Bank.</p>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">02 · ALIGN</div>
+              <h3>Quarterly Harmonization</h3>
+              <p>Aggregates daily &amp; monthly data to quarterly means, linearly interpolates annual series across observed years (with no blind forward extrapolation), and prorates the active quarter for event counts.</p>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">03 · NORMALIZE</div>
+              <h3>Winsorized 0–100 Scale</h3>
+              <p>Applies log10 transforms to exponential series (compute FLOPs, AI capital), winsorized 3rd–97th percentile min-max bounds to prevent COVID-2020 outlier compression, and polarity alignment (+/−).</p>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">04 · COLLATE</div>
+              <h3>Weighted Composite</h3>
+              <p>Computes weighted domain sub-indices (renormalizing cleanly when newer series like Indeed/IEA begin post-2016) and collates all 9 domains into the Global AI Adoption Index.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="section-header">
+            <div>
+              <h2>Index Formula &amp; Statistical Conventions</h2>
+            </div>
+          </div>
+          <div class="formula-box">
+            <div>1. Variable Transform:   x̃_i(t) = log10(x_i(t)) for exponential series, else x_i(t)</div>
+            <div>2. Winsorized Scaling:   s_i(t) = clamp(100 * (x̃_i(t) - P03_i) / (P97_i - P03_i), 0, 100)  [inverted: 100 - s_i(t) if polarity = -1]</div>
+            <div>3. Domain Sub-Index:     D_d(t) = Σ_{i ∈ d} (w_i · s_i(t)) / Σ_{i ∈ d} w_i</div>
+            <div>4. AI Adoption Index:    AII(t) = Σ_{d=1..9} (W_d · D_d(t)) / Σ_{d=1..9} W_d</div>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="section-header">
+            <div>
+              <h2>Live Data Provenance &amp; Audit Log</h2>
+              <p class="section-subtitle" id="audit-summary-line">
+                Verified endpoints, observed spans, and coverage across all indicators from the latest pipeline run.
+              </p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="editorial-table" id="audit-table">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Domain</th>
+                  <th>Source</th>
+                  <th>Cadence</th>
+                  <th>Polarity</th>
+                  <th>Observed Span</th>
+                  <th>Coverage</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="audit-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Global AI Adoption Index</strong> · Automated 10-year public data pipeline &amp; interactive dashboard.
+      </div>
+      <div>
+        <a href="https://github.com/jphua-agent/ai-adoption-dashboard" target="_blank" rel="noopener">
+          View Repository &amp; Pipeline Source on GitHub
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

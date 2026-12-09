@@ -1,0 +1,256 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-09T01:16:42Z",
+    "duration_seconds": 11.87,
+    "window": "2016-2026",
+    "variables_total": 29,
+    "variables_succeeded": 29,
+    "variables_failed": 0,
+    "domains_total": 9,
+    "unique_sources": 16
+  },
+  "composite_summary": {
+    "latest_score": 89.03,
+    "latest_quarter": "2026-Q4",
+    "start_quarter": "2016-Q1",
+    "yoy_pts": 7.71,
+    "span_pts": 81.74,
+    "pre_chatgpt_pts_per_yr": 5.76,
+    "post_chatgpt_pts_per_yr": 10.72,
+    "core_impact_correlation": 0.976
+  },
+  "variables_audit": {
+    "ai_training_compute": {
+      "status": "ok",
+      "endpoint": "https://epoch.ai/data/notable_ai_models.csv",
+      "raw_points": 432,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
+    },
+    "ai_private_investment": {
+      "status": "ok",
+      "endpoint": "https://ourworldindata.org/grapher/private-investment-in-artificial-intelligence.csv",
+      "raw_points": 11,
+      "quarterly_points": 40,
+      "start": "2016-Q1",
+      "end": "2025-Q4"
+    },
+    "ai_notable_models": {
+      "status": "ok",
+      "endpoint": "https://epoch.ai/data/notable_ai_models.csv",
+      "raw_points": 862,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
+    },
+    "ai_firm_adoption": {
+      "status": "ok",
+      "endpoint": "https://ourworldindata.org/grapher/share-companies-using-artificial-intelligence.csv",
+      "raw_points": 5,
+      "quarterly_points": 20,
+      "start": "2021-Q1",
+      "end": "2025-Q4"
+    },
+    "labor_productivity": {
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=OPHNFB",
+      "raw_points": 43,
+      "quarterly_points": 43,
+      "start": "2016-Q1",
+      "end": "2026-Q3"
+    },
+    "ip_investment": {
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=Y001RC1Q027SBEA",
+      "raw_points": 43,
+      "quarterly_points": 43,
+      "start": "2016-Q1",
+      "end": "2026-Q3"
+    },
+    "business_formation": {
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BABATOTALSAUS",
+      "raw_points": 130,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
+    },
+    "labor_share_income": {
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PRS85006173",
+      "raw_points": 43,
+      "quarterly_points": 43,
+      "start": "2016-Q1",
+      "end": "2026-Q3"
+    },
+    "it_services_emp": {
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CES6054150001",
+      "raw_points": 131,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
+    },
+    "sw_job_postings": {
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IHLIDXUSTPSOFTDEVE",
+      "raw_points": 2478,
+      "quarterly_points": 28,
+      "start": "2020-Q1",
+      "end": "2026-Q4"
+    },
+    "college_unemployment": {
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LNS14027662",
+      "raw_points": 130,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
+    },
+    "unemployment_duration": {
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UEMPMEAN",
+      "raw_points": 130,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
+    },
+    "datacenter_elec_share": {
+      "status": "ok",
+      "endpoint": "https://ourworldindata.org/grapher/data-centers-share-electricity-demand.csv",
+      "raw_points": 4,
+      "quarterly_points": 24,
+      "start": "2020-Q1",
+      "end": "2025-Q4"
+    },
+    "semiconductor_output": {
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IPG3344S",
+      "raw_points": 130,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
+    },
+    "electricity_price": {
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=APU000072610",
+      "raw_points": 129,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
+    },
+    "copper_price": {
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCOPPUSDM",
+      "raw_points": 130,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
+    },
+    "electric_power_gen": {
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IPG2211S",
+      "raw_points": 130,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
+    },
+    "rd_investment": {
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=Y006RC1Q027SBEA",
+      "raw_points": 43,
+      "quarterly_points": 43,
+      "start": "2016-Q1",
+      "end": "2026-Q3"
+    },
+    "ai_scholarly_share": {
+      "status": "ok",
+      "endpoint": "https://api.openalex.org/works?filter=concepts.id:C154945302",
+      "raw_points": 11,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
+    },
+    "ai_clinical_trials": {
+      "status": "ok",
+      "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+      "raw_points": 11,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
+    },
+    "youth_unemployment": {
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LNS14000036",
+      "raw_points": 130,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
+    },
+    "college_tuition_cpi": {
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CUSR0000SEEB",
+      "raw_points": 129,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
+    },
+    "global_tertiary_enroll": {
+      "status": "ok",
+      "endpoint": "https://api.worldbank.org/v2/country/WLD/indicator/SE.TER.ENRR?date=2015:2026&format=json&per_page=100",
+      "raw_points": 10,
+      "quarterly_points": 36,
+      "start": "2016-Q1",
+      "end": "2024-Q4"
+    },
+    "wikipedia_pageviews": {
+      "status": "ok",
+      "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/all-access/user/monthly/2016010100/2026120100",
+      "raw_points": 131,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
+    },
+    "ai_publications_vol": {
+      "status": "ok",
+      "endpoint": "https://api.openalex.org/works?filter=concepts.id:C154945302",
+      "raw_points": 11,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
+    },
+    "ai_federal_regulations": {
+      "status": "ok",
+      "endpoint": "https://www.federalregister.gov/api/v1/documents.json",
+      "raw_points": 1327,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
+    },
+    "exploited_vulns_kev": {
+      "status": "ok",
+      "endpoint": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "raw_points": 1611,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
+    },
+    "old_age_dependency": {
+      "status": "ok",
+      "endpoint": "https://api.worldbank.org/v2/country/WLD/indicator/SP.POP.DPND.OL?date=2015:2026&format=json&per_page=100",
+      "raw_points": 11,
+      "quarterly_points": 40,
+      "start": "2016-Q1",
+      "end": "2025-Q4"
+    },
+    "labor_force_part": {
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CIVPART",
+      "raw_points": 130,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
+    }
+  }
+}
