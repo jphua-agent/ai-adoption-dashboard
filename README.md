@@ -15,18 +15,20 @@ An automated 10-year empirical data pipeline and interactive web dashboard that 
    CISA KEV, World Bank)
           │
           ▼
-pipeline/run_pipeline.py  (Zero-dependency Python 3.12 ETL)
+pipeline/run_pipeline.py  (Zero-dependency Python 3.12 ETL + Forecast)
   ├── Quarterly harmonization (2016-Q1 .. 2026-Q4)
   ├── Log10 transforms & winsorized 3rd–97th percentile 0–100 scaling
   ├── Polarity alignment (+ direct / − inverted)
   ├── Domain sub-indices (9 pillars) & weighted Composite Index
-  └── 10-year Pearson correlation matrix (Core AI Driver vs. Impact)
+  ├── 10-year Pearson correlation matrix (Core AI Driver vs. Impact)
+  └── 12-month (4-quarter) CV-tuned Holt Damped Trend forecasts (80% / 95% CI)
           │
           ▼
 docs/data/
-  ├── dashboard_data.json     (Full normalized/raw dataset + audit log)
-  ├── ai_adoption_index.csv   (Composite & 9 domain sub-indices)
-  └── variables_raw.csv       (Raw quarterly series for all 29 variables)
+  ├── dashboard_data.json            (Full dataset, forecasts, audit log)
+  ├── ai_adoption_index.csv          (Composite & 9 domain sub-indices)
+  ├── ai_adoption_forecast_12m.csv   (12M composite, bands, scenarios & domains)
+  └── variables_raw.csv              (Raw quarterly series for all 29 variables)
           │
           ▼
 docs/ (Static HTML5 / Vanilla CSS / Chart.js -> GitHub Pages)

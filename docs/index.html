@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Global AI Adoption Index (2016–2026) — 10-Year Multi-Domain Monitor</title>
+  <title>Global AI Adoption Index (2016–2027) — 10-Year Monitor &amp; 12-Month Forecast</title>
   <meta
     name="description"
-    content="Interactive 10-year Global AI Adoption Index tracking 29 live macroeconomic, labor, energy, science, education, information, security, and demographic indicators from 2016 to 2026."
+    content="Interactive 10-year Global AI Adoption Index and 12-month statistical forecast tracking 29 live macroeconomic, labor, energy, science, education, information, security, and demographic indicators."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,13 +23,16 @@
     <div class="container">
       <div class="masthead-top">
         <div class="brand">
-          <span class="brand-kicker">10-Year Empirical Monitor · 2016–2026</span>
+          <span class="brand-kicker">10-Year Empirical Monitor &amp; 12M Forecast · 2016–2027</span>
           <h1>Global AI Adoption Index</h1>
         </div>
         <div class="masthead-actions">
           <span class="meta-stamp" id="last-updated-stamp">Loading pipeline data…</span>
           <a class="btn" id="download-index-csv" href="data/ai_adoption_index.csv" download="ai_adoption_index.csv">
             Index CSV
+          </a>
+          <a class="btn" id="download-forecast-csv" href="data/ai_adoption_forecast_12m.csv" download="ai_adoption_forecast_12m.csv">
+            Forecast CSV
           </a>
           <a class="btn" id="download-raw-csv" href="data/variables_raw.csv" download="variables_raw.csv">
             Raw CSV
@@ -44,6 +47,9 @@
         <div class="nav-tabs" role="tablist">
           <button class="nav-tab active" id="tab-overview" role="tab" aria-selected="true" data-view="overview">
             Overview &amp; Index
+          </button>
+          <button class="nav-tab" id="tab-forecast" role="tab" aria-selected="false" data-view="forecast">
+            12-Month Forecast
           </button>
           <button class="nav-tab" id="tab-explorer" role="tab" aria-selected="false" data-view="explorer">
             Domain &amp; Variable Explorer
@@ -62,7 +68,7 @@
 
   <main class="container">
     <div id="loading-banner" class="loading-state">
-      Loading 10-year empirical dataset…
+      Loading 10-year empirical dataset &amp; 12-month forecasts…
     </div>
 
     <!-- ===================== VIEW 1: OVERVIEW & INDEX ===================== -->
@@ -85,8 +91,8 @@
                   <span class="kpi-value" id="hero-yoy">--</span>
                 </div>
                 <div class="kpi-item">
-                  <span class="kpi-label">10-Year Change</span>
-                  <span class="kpi-value" id="hero-10y">--</span>
+                  <span class="kpi-label">12M Projected</span>
+                  <span class="kpi-value" id="hero-12m-proj">--</span>
                 </div>
                 <div class="kpi-item">
                   <span class="kpi-label">Pre-2023 Pace</span>
@@ -100,7 +106,7 @@
             </div>
 
             <div class="hero-footnote" id="hero-footnote">
-              Weighted composite of 29 live time-series indicators spanning core AI compute &amp; adoption (24%) and 8 real-world impact domains (76%).
+              Weighted composite of 29 live indicators spanning core AI adoption (24%) and 8 world impact domains (76%), with a 4-quarter damped-trend projection through 2027-Q4.
             </div>
           </aside>
 
@@ -108,9 +114,13 @@
             <div class="chart-toolbar">
               <div class="chart-title-group">
                 <h2>10-Year AI Adoption Index Trajectory</h2>
-                <p>Quarterly composite index (0–100) collated across all 9 domains</p>
+                <p>Quarterly composite index (0–100) with optional 12-month statistical forecast fan</p>
               </div>
               <div class="control-group">
+                <label class="toggle-chip" for="toggle-hero-forecast">
+                  <input type="checkbox" id="toggle-hero-forecast" checked />
+                  12M Forecast
+                </label>
                 <label class="toggle-chip" for="toggle-core-overlay">
                   <input type="checkbox" id="toggle-core-overlay" checked />
                   Core AI Driver
@@ -152,6 +162,7 @@
                   <th>Domain</th>
                   <th>Weight</th>
                   <th>Latest Score</th>
+                  <th>12M Proj.</th>
                   <th>YoY Δ</th>
                   <th>10Y Δ</th>
                   <th>Corr. w/ Core AI (r)</th>
@@ -194,7 +205,145 @@
       </div>
     </section>
 
-    <!-- ===================== VIEW 2: DOMAIN & VARIABLE EXPLORER ===================== -->
+    <!-- ===================== VIEW 2: 12-MONTH FORECAST ===================== -->
+    <section id="view-forecast" class="view-panel" aria-labelledby="tab-forecast">
+      <div class="stack-lg">
+        <!-- Forecast Summary Strip -->
+        <div class="forecast-kpi-grid">
+          <div class="forecast-kpi-card">
+            <div class="forecast-kpi-label" id="fc-target-label">Projected Score (2027-Q4)</div>
+            <div class="forecast-kpi-value" id="fc-projected-score">--</div>
+            <div class="forecast-kpi-sub" id="fc-projected-delta">vs. latest observed</div>
+          </div>
+          <div class="forecast-kpi-card">
+            <div class="forecast-kpi-label">80% Prediction Interval</div>
+            <div class="forecast-kpi-value" id="fc-ci80-range">--</div>
+            <div class="forecast-kpi-sub" id="fc-ci95-range">95% CI: --</div>
+          </div>
+          <div class="forecast-kpi-card">
+            <div class="forecast-kpi-label">Scenario Spread (12M)</div>
+            <div class="forecast-kpi-value" id="fc-scenario-spread">--</div>
+            <div class="forecast-kpi-sub">Bottleneck vs. Accelerated</div>
+          </div>
+          <div class="forecast-kpi-card">
+            <div class="forecast-kpi-label">Backtest Accuracy (CV)</div>
+            <div class="forecast-kpi-value" id="fc-backtest-rmse">--</div>
+            <div class="forecast-kpi-sub" id="fc-backtest-mae">Out-of-sample 1Q MAE: --</div>
+          </div>
+        </div>
+
+        <!-- Main Forecast Fan Chart -->
+        <div class="surface-card">
+          <div class="section-header">
+            <div>
+              <h2>12-Month AI Adoption Index Forecast &amp; Uncertainty Fan</h2>
+              <p class="section-subtitle" id="fc-method-subtitle">
+                CV-tuned Holt's Damped Linear Trend Exponential Smoothing aggregated bottom-up across all 9 domains.
+              </p>
+            </div>
+            <div class="control-group">
+              <button class="btn btn-primary" id="export-scenario-forecast-btn" type="button">
+                Export Forecast CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="forecast-controls-bar">
+            <div class="control-group">
+              <div class="segmented" role="group" aria-label="Forecast scenario focus">
+                <button class="seg-btn active" id="scen-all" data-scenario="all">All Scenarios</button>
+                <button class="seg-btn" id="scen-base" data-scenario="base">Base Trend</button>
+                <button class="seg-btn" id="scen-accel" data-scenario="accelerated">Accelerated</button>
+                <button class="seg-btn" id="scen-bottle" data-scenario="bottleneck">Bottleneck</button>
+              </div>
+              <div class="segmented" role="group" aria-label="Forecast horizon">
+                <button class="seg-btn" id="horizon-1" data-horizon="1">3M</button>
+                <button class="seg-btn" id="horizon-2" data-horizon="2">6M</button>
+                <button class="seg-btn" id="horizon-3" data-horizon="3">9M</button>
+                <button class="seg-btn active" id="horizon-4" data-horizon="4">12M</button>
+              </div>
+              <div class="segmented" role="group" aria-label="History trail">
+                <button class="seg-btn active" id="fc-hist-5y" data-fchist="20">5Y Trail</button>
+                <button class="seg-btn" id="fc-hist-10y" data-fchist="all">10Y Trail</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="toggle-chip" for="toggle-fc-bands">
+                <input type="checkbox" id="toggle-fc-bands" checked />
+                80% / 95% Fan
+              </label>
+              <div class="shock-control">
+                <label for="fc-shock-slider">Momentum Shock:</label>
+                <input type="range" id="fc-shock-slider" min="-10" max="10" step="0.5" value="0" />
+                <span class="mono" id="fc-shock-val">0.0 pts</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-canvas-wrap tall">
+            <canvas id="forecast-fan-chart"></canvas>
+          </div>
+
+          <div class="forecast-band-note">
+            <div class="legend-inline">
+              <span class="legend-chip">
+                <span class="legend-band-swatch" style="background: rgba(29, 78, 216, 0.20)"></span>
+                80% Prediction Band
+              </span>
+              <span class="legend-chip">
+                <span class="legend-band-swatch" style="background: rgba(29, 78, 216, 0.09)"></span>
+                95% Prediction Band
+              </span>
+            </div>
+            <span class="mono" id="fc-params-readout">Params: α=--, β=--, φ=--</span>
+          </div>
+        </div>
+
+        <!-- 9-Domain 12-Month Outlook Table -->
+        <div class="surface-card">
+          <div class="section-header">
+            <div>
+              <h2>Domain-Level 12-Month Projections</h2>
+              <p class="section-subtitle">
+                Independent damped-trend forecasts per domain showing expected 12-month change, 80% confidence interval, and expanding-window backtest error.
+              </p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="editorial-table" id="forecast-domain-table">
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>Current</th>
+                  <th>Projected (12M)</th>
+                  <th>Expected 12M Δ</th>
+                  <th>80% CI Range</th>
+                  <th>Backtest RMSE</th>
+                  <th>History → Forecast</th>
+                </tr>
+              </thead>
+              <tbody id="forecast-domain-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Key Real-World Variable Projections -->
+        <div class="surface-card">
+          <div class="section-header">
+            <div>
+              <h2>Projected 12-Month Real-World Variable Shifts</h2>
+              <p class="section-subtitle">
+                Raw-unit statistical projections across key physical, economic, scientific, and information indicators over the next 4 quarters.
+              </p>
+            </div>
+          </div>
+          <div class="movers-grid" id="forecast-movers-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VIEW 3: DOMAIN & VARIABLE EXPLORER ===================== -->
     <section id="view-explorer" class="view-panel" aria-labelledby="tab-explorer">
       <div class="stack-lg">
         <div class="surface-card">
@@ -206,6 +355,10 @@
               </p>
             </div>
             <div class="control-group">
+              <label class="toggle-chip" for="toggle-explorer-forecast">
+                <input type="checkbox" id="toggle-explorer-forecast" checked />
+                12M Forecast
+              </label>
               <div class="segmented" role="group" aria-label="Scale mode">
                 <button class="seg-btn active" id="mode-normalized" data-mode="normalized">Normalized (0–100)</button>
                 <button class="seg-btn" id="mode-indexed" data-mode="indexed">Indexed (Start=100)</button>
@@ -226,7 +379,7 @@
       </div>
     </section>
 
-    <!-- ===================== VIEW 3: WEIGHT LAB ===================== -->
+    <!-- ===================== VIEW 4: WEIGHT LAB ===================== -->
     <section id="view-weight-lab" class="view-panel" aria-labelledby="tab-weight-lab">
       <div class="weight-lab-grid">
         <div class="surface-card">
@@ -234,7 +387,7 @@
             <div>
               <h2>Custom Index Weighting</h2>
               <p class="section-subtitle">
-                Adjust domain weights to test how different analytical lenses reshape the 10-year AI Adoption Index. Weights auto-normalize to 100%.
+                Adjust domain weights to test how different analytical lenses reshape the 10-year AI Adoption Index and its 12-month forecast. Weights auto-normalize to 100%.
               </p>
             </div>
           </div>
@@ -259,7 +412,7 @@
             <div>
               <h2>Simulated Index vs. Balanced Baseline</h2>
               <p class="section-subtitle">
-                Real-time recalculation across all 44 quarters (2016–2026) using your custom domain weights.
+                Real-time recalculation across all 44 observed quarters plus the 4-quarter (12-month) projection.
               </p>
             </div>
           </div>
@@ -270,12 +423,12 @@
               <div class="sim-metric-val tabular" id="sim-latest-score">--</div>
             </div>
             <div class="sim-metric">
-              <div class="sim-metric-label">Delta vs. Baseline</div>
-              <div class="sim-metric-val tabular" id="sim-delta-baseline">--</div>
+              <div class="sim-metric-label">Custom 12M Forecast</div>
+              <div class="sim-metric-val tabular" id="sim-forecast-score">--</div>
             </div>
             <div class="sim-metric">
-              <div class="sim-metric-label">Post-2023 Pace</div>
-              <div class="sim-metric-val tabular" id="sim-post-pace">--</div>
+              <div class="sim-metric-label">Delta vs. Baseline</div>
+              <div class="sim-metric-val tabular" id="sim-delta-baseline">--</div>
             </div>
           </div>
 
@@ -286,15 +439,15 @@
       </div>
     </section>
 
-    <!-- ===================== VIEW 4: PIPELINE & METHODOLOGY ===================== -->
+    <!-- ===================== VIEW 5: PIPELINE & METHODOLOGY ===================== -->
     <section id="view-pipeline" class="view-panel" aria-labelledby="tab-pipeline">
       <div class="stack-lg">
         <div class="surface-card">
           <div class="section-header">
             <div>
-              <h2>Automated Data Pipeline Architecture</h2>
+              <h2>Automated Data Pipeline &amp; Forecasting Architecture</h2>
               <p class="section-subtitle">
-                Zero-dependency Python ETL pipeline pulling live public institutional APIs, running weekly via GitHub Actions and publishing static JSON/CSV artifacts to GitHub Pages.
+                Zero-dependency Python ETL &amp; forecasting pipeline pulling live public institutional APIs, running weekly via GitHub Actions and publishing static JSON/CSV artifacts to GitHub Pages.
               </p>
             </div>
           </div>
@@ -306,19 +459,19 @@
               <p>Pulls live 10-year time series from FRED (BLS/BEA/Fed/Census/Indeed), Epoch AI, Our World in Data (IEA/Stanford HAI), OpenAlex, ClinicalTrials.gov, Wikimedia, Federal Register, CISA KEV, and World Bank.</p>
             </div>
             <div class="flow-step">
-              <div class="flow-num">02 · ALIGN</div>
-              <h3>Quarterly Harmonization</h3>
-              <p>Aggregates daily &amp; monthly data to quarterly means, linearly interpolates annual series across observed years (with no blind forward extrapolation), and prorates the active quarter for event counts.</p>
-            </div>
-            <div class="flow-step">
-              <div class="flow-num">03 · NORMALIZE</div>
+              <div class="flow-num">02 · ALIGN &amp; NORMALIZE</div>
               <h3>Winsorized 0–100 Scale</h3>
-              <p>Applies log10 transforms to exponential series (compute FLOPs, AI capital), winsorized 3rd–97th percentile min-max bounds to prevent COVID-2020 outlier compression, and polarity alignment (+/−).</p>
+              <p>Aligns daily, monthly, quarterly, and annual series onto a quarterly grid; applies log10 transforms to exponential series and 3rd–97th percentile min-max bounds with polarity alignment (+/−).</p>
             </div>
             <div class="flow-step">
-              <div class="flow-num">04 · COLLATE</div>
+              <div class="flow-num">03 · COLLATE</div>
               <h3>Weighted Composite</h3>
-              <p>Computes weighted domain sub-indices (renormalizing cleanly when newer series like Indeed/IEA begin post-2016) and collates all 9 domains into the Global AI Adoption Index.</p>
+              <p>Computes 9 weighted domain sub-indices and collates them into the Global AI Adoption Index, with 10-year Pearson correlations against the Core AI driver.</p>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">04 · FORECAST (12M)</div>
+              <h3>CV-Tuned Damped Holt</h3>
+              <p>Fits Holt's damped linear trend exponential smoothing via expanding-window cross-validation per domain &amp; variable to generate 4-quarter projections and calibrated 80% / 95% confidence fans.</p>
             </div>
           </div>
         </div>
@@ -326,14 +479,14 @@
         <div class="surface-card">
           <div class="section-header">
             <div>
-              <h2>Index Formula &amp; Statistical Conventions</h2>
+              <h2>Index &amp; Forecast Mathematical Specification</h2>
             </div>
           </div>
           <div class="formula-box">
-            <div>1. Variable Transform:   x̃_i(t) = log10(x_i(t)) for exponential series, else x_i(t)</div>
-            <div>2. Winsorized Scaling:   s_i(t) = clamp(100 * (x̃_i(t) - P03_i) / (P97_i - P03_i), 0, 100)  [inverted: 100 - s_i(t) if polarity = -1]</div>
-            <div>3. Domain Sub-Index:     D_d(t) = Σ_{i ∈ d} (w_i · s_i(t)) / Σ_{i ∈ d} w_i</div>
-            <div>4. AI Adoption Index:    AII(t) = Σ_{d=1..9} (W_d · D_d(t)) / Σ_{d=1..9} W_d</div>
+            <div>1. Variable Transform:    x̃_i(t) = log10(x_i(t)) for exponential series, else x_i(t)</div>
+            <div>2. Winsorized Scaling:    s_i(t) = clamp(100 * (x̃_i(t) - P03_i) / (P97_i - P03_i), 0, 100)  [inverted if polarity = -1]</div>
+            <div>3. Composite Index:       AII(t) = Σ_{d=1..9} (W_d · D_d(t)) / Σ_{d=1..9} W_d</div>
+            <div>4. 12M Damped Forecast:   ŷ(T+h) = l_T + (φ + φ² + ... + φ^h) · b_T,   with 80% CI = ŷ(T+h) ± 1.28·σ_h, 95% CI = ŷ(T+h) ± 1.96·σ_h</div>
           </div>
         </div>
 
@@ -371,7 +524,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>Global AI Adoption Index</strong> · Automated 10-year public data pipeline &amp; interactive dashboard.
+        <strong>Global AI Adoption Index</strong> · Automated 10-year public data pipeline, 12-month forecast engine &amp; interactive dashboard.
       </div>
       <div>
         <a href="https://github.com/jphua-agent/ai-adoption-dashboard" target="_blank" rel="noopener">

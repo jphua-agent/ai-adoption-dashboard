@@ -1,8 +1,9 @@
 {
   "metadata": {
-    "generated_at_utc": "2026-12-09T01:16:42Z",
-    "duration_seconds": 11.87,
+    "generated_at_utc": "2026-12-09T01:32:14Z",
+    "duration_seconds": 14.53,
     "window": "2016-2026",
+    "forecast_horizon": "2027-Q1..2027-Q4",
     "variables_total": 29,
     "variables_succeeded": 29,
     "variables_failed": 0,
@@ -10,14 +11,52 @@
     "unique_sources": 16
   },
   "composite_summary": {
-    "latest_score": 89.03,
+    "latest_score": 89.05,
     "latest_quarter": "2026-Q4",
     "start_quarter": "2016-Q1",
-    "yoy_pts": 7.71,
-    "span_pts": 81.74,
+    "yoy_pts": 7.72,
+    "span_pts": 81.76,
     "pre_chatgpt_pts_per_yr": 5.76,
-    "post_chatgpt_pts_per_yr": 10.72,
+    "post_chatgpt_pts_per_yr": 10.73,
     "core_impact_correlation": 0.976
+  },
+  "forecast_summary": {
+    "quarters": [
+      "2027-Q1",
+      "2027-Q2",
+      "2027-Q3",
+      "2027-Q4"
+    ],
+    "method": "Holt's Damped Linear Trend Exponential Smoothing (CV-tuned)",
+    "base": [
+      89.2,
+      89.56,
+      89.68,
+      89.76
+    ],
+    "low80": [
+      86.73,
+      85.61,
+      84.63,
+      82.81
+    ],
+    "high80": [
+      91.67,
+      93.51,
+      94.73,
+      96.71
+    ],
+    "projected_12m": 89.76,
+    "backtest": {
+      "rmse": 3.58,
+      "mae": 1.54,
+      "horizon_sigma": [
+        1.93,
+        3.08,
+        3.94,
+        5.42
+      ]
+    }
   },
   "variables_audit": {
     "ai_training_compute": {

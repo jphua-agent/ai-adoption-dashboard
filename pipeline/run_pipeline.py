@@ -22,6 +22,7 @@ if str(ROOT) not in sys.path:
 
 from pipeline.config import DOMAINS, END_YEAR, START_YEAR, VARIABLES
 from pipeline.fetchers import DataFetcher
+from pipeline.forecast_engine import build_12m_forecasts
 from pipeline.index_engine import compute_index
 
 
@@ -56,6 +57,41 @@ def export_csvs(result: dict[str, Any], out_dir: Path) -> None:
         for i, q in enumerate(quarters):
             row = [q] + [v["raw"][i] for v in result["variables"]]
             writer.writerow(row)
+
+    # 3. 12-Month Forecast CSV
+    fc = result.get("forecast")
+    if fc:
+        fc_csv = out_dir / "ai_adoption_forecast_12m.csv"
+        with fc_csv.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(
+                [
+                    "quarter",
+                    "base_forecast",
+                    "low_80",
+                    "high_80",
+                    "low_95",
+                    "high_95",
+                    "accelerated_scenario",
+                    "bottleneck_scenario",
+                ]
+                + [f"domain_{did}_base" for did in dom_ids]
+            )
+            cf = fc["composite"]
+            for h, fq in enumerate(fc["quarters"]):
+                row = [
+                    fq,
+                    cf["base"][h],
+                    cf["low80"][h],
+                    cf["high80"][h],
+                    cf["low95"][h],
+                    cf["high95"][h],
+                    cf["accelerated"][h],
+                    cf["bottleneck"][h],
+                ]
+                for did in dom_ids:
+                    row.append(fc["domains"][did]["base"][h])
+                writer.writerow(row)
 
 
 def main() -> int:
@@ -102,11 +138,15 @@ def main() -> int:
     print("\nComputing normalized series, domain sub-indices, correlations, and composite index...")
     result = compute_index(raw_series, audit_meta)
 
+    print("Generating 12-month (4-quarter) damped-trend forecasts & backtest intervals...")
+    result["forecast"] = build_12m_forecasts(result)
+
     finished_at = datetime.now(timezone.utc)
     result["metadata"] = {
         "generated_at_utc": finished_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "duration_seconds": round((finished_at - started_at).total_seconds(), 2),
         "window": f"{START_YEAR}-{END_YEAR}",
+        "forecast_horizon": f"{result['forecast']['quarters'][0]}..{result['forecast']['quarters'][-1]}",
         "variables_total": len(VARIABLES),
         "variables_succeeded": successes,
         "variables_failed": failures,
@@ -133,6 +173,15 @@ def main() -> int:
                     for k, v in result["composite"].items()
                     if not isinstance(v, list)
                 },
+                "forecast_summary": {
+                    "quarters": result["forecast"]["quarters"],
+                    "method": result["forecast"]["method"],
+                    "base": result["forecast"]["composite"]["base"],
+                    "low80": result["forecast"]["composite"]["low80"],
+                    "high80": result["forecast"]["composite"]["high80"],
+                    "projected_12m": result["forecast"]["composite"]["projected_12m"],
+                    "backtest": result["forecast"]["composite"]["backtest"],
+                },
                 "variables_audit": audit_meta,
             },
             f,
@@ -140,13 +189,18 @@ def main() -> int:
         )
 
     c = result["composite"]
+    fc = result["forecast"]["composite"]
     print("\n=== Pipeline Summary ===")
     print(f"  Fetched:           {successes}/{len(VARIABLES)} variables ({failures} failed)")
     print(f"  Quarterly window:  {c['start_quarter']} -> {c['latest_quarter']} ({len(result['quarters'])} quarters)")
     print(f"  Latest Index:      {c['latest_score']} / 100  (YoY: {c['yoy_pts']:+} pts, 10Y: {c['span_pts']:+} pts)")
+    print(
+        f"  12M Forecast:      {fc['projected_12m']} / 100 by {result['forecast']['quarters'][-1]} "
+        f"(80% CI: {fc['low80'][-1]}–{fc['high80'][-1]}, RMSE: {fc['backtest']['rmse']})"
+    )
     print(f"  Pre-ChatGPT pace:  {c['pre_chatgpt_pts_per_yr']} pts/yr | Post-ChatGPT pace: {c['post_chatgpt_pts_per_yr']} pts/yr")
     print(f"  Core-Impact Corr:  r = {c['core_impact_correlation']}")
-    print(f"  Outputs written:   {json_path}, ai_adoption_index.csv, variables_raw.csv")
+    print(f"  Outputs written:   {json_path}, ai_adoption_index.csv, variables_raw.csv, ai_adoption_forecast_12m.csv")
     return 0
 
 

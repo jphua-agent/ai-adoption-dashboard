@@ -1,0 +1,5 @@
+quarter,base_forecast,low_80,high_80,low_95,high_95,accelerated_scenario,bottleneck_scenario,domain_core_ai_base,domain_macro_base,domain_labor_base,domain_energy_base,domain_science_base,domain_education_base,domain_information_base,domain_security_base,domain_demographics_base
+2027-Q1,89.2,86.73,91.67,85.42,92.98,91.38,86.85,97.03,100.0,65.67,100.0,96.72,44.12,100.0,85.5,95.58
+2027-Q2,89.56,85.61,93.51,83.52,95.6,92.38,86.2,96.61,100.0,65.73,100.0,99.6,43.28,100.0,87.84,96.31
+2027-Q3,89.68,84.63,94.73,81.96,97.4,92.84,85.73,96.25,100.0,65.77,100.0,100.0,42.62,100.0,90.03,96.9
+2027-Q4,89.76,82.81,96.71,79.14,100.0,92.98,85.21,95.93,100.0,65.81,100.0,100.0,42.09,100.0,92.1,97.38
