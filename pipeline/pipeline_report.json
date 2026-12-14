@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "generated_at_utc": "2026-12-09T01:32:14Z",
-    "duration_seconds": 14.53,
+    "generated_at_utc": "2026-12-14T10:18:58Z",
+    "duration_seconds": 158.49,
     "window": "2016-2026",
     "forecast_horizon": "2027-Q1..2027-Q4",
     "variables_total": 29,
@@ -11,13 +11,13 @@
     "unique_sources": 16
   },
   "composite_summary": {
-    "latest_score": 89.05,
+    "latest_score": 89.35,
     "latest_quarter": "2026-Q4",
     "start_quarter": "2016-Q1",
-    "yoy_pts": 7.72,
-    "span_pts": 81.76,
-    "pre_chatgpt_pts_per_yr": 5.76,
-    "post_chatgpt_pts_per_yr": 10.73,
+    "yoy_pts": 8.09,
+    "span_pts": 82.06,
+    "pre_chatgpt_pts_per_yr": 5.74,
+    "post_chatgpt_pts_per_yr": 10.82,
     "core_impact_correlation": 0.976
   },
   "forecast_summary": {
@@ -29,32 +29,32 @@
     ],
     "method": "Holt's Damped Linear Trend Exponential Smoothing (CV-tuned)",
     "base": [
-      89.2,
-      89.56,
-      89.68,
-      89.76
+      89.26,
+      89.64,
+      89.8,
+      89.9
     ],
     "low80": [
-      86.73,
-      85.61,
-      84.63,
-      82.81
+      86.81,
+      85.71,
+      84.72,
+      82.93
     ],
     "high80": [
-      91.67,
-      93.51,
-      94.73,
-      96.71
+      91.71,
+      93.57,
+      94.88,
+      96.87
     ],
-    "projected_12m": 89.76,
+    "projected_12m": 89.9,
     "backtest": {
       "rmse": 3.58,
       "mae": 1.54,
       "horizon_sigma": [
-        1.93,
-        3.08,
-        3.94,
-        5.42
+        1.91,
+        3.07,
+        3.96,
+        5.44
       ]
     }
   },
@@ -62,7 +62,7 @@
     "ai_training_compute": {
       "status": "ok",
       "endpoint": "https://epoch.ai/data/notable_ai_models.csv",
-      "raw_points": 432,
+      "raw_points": 433,
       "quarterly_points": 44,
       "start": "2016-Q1",
       "end": "2026-Q4"
@@ -78,7 +78,7 @@
     "ai_notable_models": {
       "status": "ok",
       "endpoint": "https://epoch.ai/data/notable_ai_models.csv",
-      "raw_points": 862,
+      "raw_points": 863,
       "quarterly_points": 44,
       "start": "2016-Q1",
       "end": "2026-Q4"
@@ -110,7 +110,7 @@
     "business_formation": {
       "status": "ok",
       "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BABATOTALSAUS",
-      "raw_points": 130,
+      "raw_points": 131,
       "quarterly_points": 44,
       "start": "2016-Q1",
       "end": "2026-Q4"
@@ -134,7 +134,7 @@
     "sw_job_postings": {
       "status": "ok",
       "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IHLIDXUSTPSOFTDEVE",
-      "raw_points": 2478,
+      "raw_points": 2499,
       "quarterly_points": 28,
       "start": "2020-Q1",
       "end": "2026-Q4"
@@ -174,7 +174,7 @@
     "electricity_price": {
       "status": "ok",
       "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=APU000072610",
-      "raw_points": 129,
+      "raw_points": 130,
       "quarterly_points": 44,
       "start": "2016-Q1",
       "end": "2026-Q4"
@@ -230,7 +230,7 @@
     "college_tuition_cpi": {
       "status": "ok",
       "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CUSR0000SEEB",
-      "raw_points": 129,
+      "raw_points": 130,
       "quarterly_points": 44,
       "start": "2016-Q1",
       "end": "2026-Q4"
@@ -262,7 +262,7 @@
     "ai_federal_regulations": {
       "status": "ok",
       "endpoint": "https://www.federalregister.gov/api/v1/documents.json",
-      "raw_points": 1327,
+      "raw_points": 1334,
       "quarterly_points": 44,
       "start": "2016-Q1",
       "end": "2026-Q4"
@@ -270,7 +270,7 @@
     "exploited_vulns_kev": {
       "status": "ok",
       "endpoint": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-      "raw_points": 1611,
+      "raw_points": 1622,
       "quarterly_points": 44,
       "start": "2016-Q1",
       "end": "2026-Q4"
