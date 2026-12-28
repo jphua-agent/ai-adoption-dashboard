@@ -1,60 +1,60 @@
 {
   "metadata": {
-    "generated_at_utc": "2026-12-21T09:01:51Z",
-    "duration_seconds": 770.69,
+    "generated_at_utc": "2026-12-28T08:52:21Z",
+    "duration_seconds": 23.62,
     "window": "2016-2026",
-    "forecast_horizon": "2026-Q1..2026-Q4",
+    "forecast_horizon": "2027-Q1..2027-Q4",
     "variables_total": 29,
-    "variables_succeeded": 13,
-    "variables_failed": 16,
+    "variables_succeeded": 29,
+    "variables_failed": 0,
     "domains_total": 9,
     "unique_sources": 16
   },
   "composite_summary": {
-    "latest_score": 94.51,
-    "latest_quarter": "2025-Q4",
+    "latest_score": 90.74,
+    "latest_quarter": "2026-Q4",
     "start_quarter": "2016-Q1",
-    "yoy_pts": 9.82,
-    "span_pts": 92.59,
-    "pre_chatgpt_pts_per_yr": 7.02,
-    "post_chatgpt_pts_per_yr": 15.07,
-    "core_impact_correlation": 0.97
+    "yoy_pts": 9.29,
+    "span_pts": 83.44,
+    "pre_chatgpt_pts_per_yr": 5.73,
+    "post_chatgpt_pts_per_yr": 11.19,
+    "core_impact_correlation": 0.976
   },
   "forecast_summary": {
     "quarters": [
-      "2026-Q1",
-      "2026-Q2",
-      "2026-Q3",
-      "2026-Q4"
+      "2027-Q1",
+      "2027-Q2",
+      "2027-Q3",
+      "2027-Q4"
     ],
     "method": "Holt's Damped Linear Trend Exponential Smoothing (CV-tuned)",
     "base": [
-      69.87,
-      69.84,
-      69.77,
-      69.71
+      91.11,
+      91.64,
+      91.9,
+      92.12
     ],
     "low80": [
-      66.82,
-      64.14,
-      61.41,
-      58.61
+      88.74,
+      87.69,
+      86.76,
+      85.06
     ],
     "high80": [
-      72.92,
-      75.54,
-      78.13,
-      80.81
+      93.48,
+      95.59,
+      97.04,
+      99.18
     ],
-    "projected_12m": 69.71,
+    "projected_12m": 92.12,
     "backtest": {
-      "rmse": 5.56,
-      "mae": 2.07,
+      "rmse": 3.61,
+      "mae": 1.5,
       "horizon_sigma": [
-        2.38,
-        4.45,
-        6.52,
-        8.66
+        1.85,
+        3.08,
+        4.01,
+        5.51
       ]
     }
   },
@@ -92,36 +92,68 @@
       "end": "2025-Q4"
     },
     "labor_productivity": {
-      "status": "error",
-      "error": "Failed to fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=OPHNFB after 4 attempts: HTTP Error 403: Forbidden"
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=OPHNFB",
+      "raw_points": 43,
+      "quarterly_points": 43,
+      "start": "2016-Q1",
+      "end": "2026-Q3"
     },
     "ip_investment": {
-      "status": "error",
-      "error": "Failed to fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=Y001RC1Q027SBEA after 4 attempts: HTTP Error 403: Forbidden"
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=Y001RC1Q027SBEA",
+      "raw_points": 43,
+      "quarterly_points": 43,
+      "start": "2016-Q1",
+      "end": "2026-Q3"
     },
     "business_formation": {
-      "status": "error",
-      "error": "Failed to fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=BABATOTALSAUS after 4 attempts: HTTP Error 403: Forbidden"
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BABATOTALSAUS",
+      "raw_points": 131,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
     },
     "labor_share_income": {
-      "status": "error",
-      "error": "Failed to fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=PRS85006173 after 4 attempts: HTTP Error 403: Forbidden"
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PRS85006173",
+      "raw_points": 43,
+      "quarterly_points": 43,
+      "start": "2016-Q1",
+      "end": "2026-Q3"
     },
     "it_services_emp": {
-      "status": "error",
-      "error": "Failed to fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=CES6054150001 after 4 attempts: HTTP Error 403: Forbidden"
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CES6054150001",
+      "raw_points": 131,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
     },
     "sw_job_postings": {
-      "status": "error",
-      "error": "Failed to fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=IHLIDXUSTPSOFTDEVE after 4 attempts: HTTP Error 403: Forbidden"
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IHLIDXUSTPSOFTDEVE",
+      "raw_points": 2506,
+      "quarterly_points": 28,
+      "start": "2020-Q1",
+      "end": "2026-Q4"
     },
     "college_unemployment": {
-      "status": "error",
-      "error": "Failed to fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=LNS14027662 after 4 attempts: HTTP Error 403: Forbidden"
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LNS14027662",
+      "raw_points": 130,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
     },
     "unemployment_duration": {
-      "status": "error",
-      "error": "Failed to fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=UEMPMEAN after 4 attempts: HTTP Error 403: Forbidden"
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UEMPMEAN",
+      "raw_points": 130,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
     },
     "datacenter_elec_share": {
       "status": "ok",
@@ -132,24 +164,44 @@
       "end": "2025-Q4"
     },
     "semiconductor_output": {
-      "status": "error",
-      "error": "Failed to fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=IPG3344S after 4 attempts: HTTP Error 403: Forbidden"
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IPG3344S",
+      "raw_points": 131,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
     },
     "electricity_price": {
-      "status": "error",
-      "error": "Failed to fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=APU000072610 after 4 attempts: HTTP Error 403: Forbidden"
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=APU000072610",
+      "raw_points": 130,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
     },
     "copper_price": {
-      "status": "error",
-      "error": "Failed to fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCOPPUSDM after 4 attempts: HTTP Error 403: Forbidden"
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCOPPUSDM",
+      "raw_points": 131,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
     },
     "electric_power_gen": {
-      "status": "error",
-      "error": "Failed to fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=IPG2211S after 4 attempts: HTTP Error 403: Forbidden"
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IPG2211S",
+      "raw_points": 131,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
     },
     "rd_investment": {
-      "status": "error",
-      "error": "Failed to fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=Y006RC1Q027SBEA after 4 attempts: HTTP Error 403: Forbidden"
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=Y006RC1Q027SBEA",
+      "raw_points": 43,
+      "quarterly_points": 43,
+      "start": "2016-Q1",
+      "end": "2026-Q3"
     },
     "ai_scholarly_share": {
       "status": "ok",
@@ -168,12 +220,20 @@
       "end": "2026-Q4"
     },
     "youth_unemployment": {
-      "status": "error",
-      "error": "Failed to fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=LNS14000036 after 4 attempts: HTTP Error 403: Forbidden"
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LNS14000036",
+      "raw_points": 130,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
     },
     "college_tuition_cpi": {
-      "status": "error",
-      "error": "Failed to fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=CUSR0000SEEB after 4 attempts: HTTP Error 403: Forbidden"
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CUSR0000SEEB",
+      "raw_points": 130,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
     },
     "global_tertiary_enroll": {
       "status": "ok",
@@ -202,7 +262,7 @@
     "ai_federal_regulations": {
       "status": "ok",
       "endpoint": "https://www.federalregister.gov/api/v1/documents.json",
-      "raw_points": 1339,
+      "raw_points": 1340,
       "quarterly_points": 44,
       "start": "2016-Q1",
       "end": "2026-Q4"
@@ -210,7 +270,7 @@
     "exploited_vulns_kev": {
       "status": "ok",
       "endpoint": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-      "raw_points": 1657,
+      "raw_points": 1663,
       "quarterly_points": 44,
       "start": "2016-Q1",
       "end": "2026-Q4"
@@ -224,8 +284,12 @@
       "end": "2025-Q4"
     },
     "labor_force_part": {
-      "status": "error",
-      "error": "Failed to fetch https://fred.stlouisfed.org/graph/fredgraph.csv?id=CIVPART after 4 attempts: HTTP Error 403: Forbidden"
+      "status": "ok",
+      "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CIVPART",
+      "raw_points": 130,
+      "quarterly_points": 44,
+      "start": "2016-Q1",
+      "end": "2026-Q4"
     }
   }
 }
